@@ -6,5 +6,20 @@ namespace YMH219_NotepadApp
         {
             InitializeComponent();
         }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTarih_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblDurum_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
