@@ -58,6 +58,7 @@
             lstNotlar.Name = "lstNotlar";
             lstNotlar.Size = new Size(262, 324);
             lstNotlar.TabIndex = 1;
+            lstNotlar.SelectedIndexChanged += lstNotlar_SelectedIndexChanged;
             // 
             // lblBaslik
             // 

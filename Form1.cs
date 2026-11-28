@@ -102,5 +102,17 @@ namespace YMH219_NotepadApp
             TarihleriGoster();
             txtBaslik.Focus(); // imleci başlık kutusuna koy
         }
+
+        private void lstNotlar_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Seçilen öğe bir Not nesnesiyse onu "secilen" adıyla al
+            if (lstNotlar.SelectedItem is Not secilen)
+            {
+                seciliNot = secilen;              // artık ekrandaki not bu
+                txtBaslik.Text = secilen.Baslik;  // başlığı kutuya yaz
+                txtIcerik.Text = secilen.Icerik;  // içeriği kutuya yaz
+                TarihleriGoster();                // tarihleri alttaki yazıya bas
+            }
+        }
     }
 }
