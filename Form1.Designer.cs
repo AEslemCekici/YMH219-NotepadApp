@@ -50,7 +50,6 @@
             label1.Size = new Size(51, 20);
             label1.TabIndex = 0;
             label1.Text = "Notlar";
-            label1.Click += label1_Click;
             // 
             // lstNotlar
             // 
@@ -71,9 +70,9 @@
             // 
             // txtBaslik
             // 
-            txtBaslik.Location = new Point(430, 42);
+            txtBaslik.Location = new Point(412, 42);
             txtBaslik.Name = "txtBaslik";
-            txtBaslik.Size = new Size(299, 27);
+            txtBaslik.Size = new Size(317, 27);
             txtBaslik.TabIndex = 3;
             // 
             // lblIcerik
@@ -87,7 +86,7 @@
             // 
             // txtIcerik
             // 
-            txtIcerik.Location = new Point(430, 121);
+            txtIcerik.Location = new Point(412, 121);
             txtIcerik.Multiline = true;
             txtIcerik.Name = "txtIcerik";
             txtIcerik.ScrollBars = ScrollBars.Vertical;
@@ -97,12 +96,11 @@
             // lblTarih
             // 
             lblTarih.AutoSize = true;
-            lblTarih.Location = new Point(485, 322);
+            lblTarih.Location = new Point(350, 317);
             lblTarih.Name = "lblTarih";
             lblTarih.Size = new Size(190, 20);
             lblTarih.TabIndex = 6;
             lblTarih.Text = "Oluşturma: -   Düzenleme: -";
-            lblTarih.Click += lblTarih_Click;
             // 
             // btnYeni
             // 
@@ -112,6 +110,7 @@
             btnYeni.TabIndex = 7;
             btnYeni.Text = "Yeni Not";
             btnYeni.UseVisualStyleBackColor = true;
+            btnYeni.Click += btnYeni_Click;
             // 
             // btnKaydet
             // 
@@ -121,6 +120,7 @@
             btnKaydet.TabIndex = 8;
             btnKaydet.Text = "Kaydet";
             btnKaydet.UseVisualStyleBackColor = true;
+            btnKaydet.Click += btnKaydet_Click;
             // 
             // btnSil
             // 
@@ -148,13 +148,12 @@
             lblDurum.Size = new Size(44, 20);
             lblDurum.TabIndex = 11;
             lblDurum.Text = "Hazır";
-            lblDurum.Click += lblDurum_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(849, 437);
             Controls.Add(lblDurum);
             Controls.Add(btnDisaAktar);
             Controls.Add(btnSil);
