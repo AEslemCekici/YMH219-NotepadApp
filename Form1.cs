@@ -114,5 +114,30 @@ namespace YMH219_NotepadApp
                 TarihleriGoster();                // tarihleri alttaki yazıya bas
             }
         }
+
+        private void btnSil_Click(object sender, EventArgs e)
+        {
+            // Seçili not yoksa silinecek bir şey yok, kullanıcıyı uyar
+            if (seciliNot == null)
+            {
+                MessageBox.Show("Silmek için listeden bir not seçin.", "Bilgi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Yanlışlıkla silmeye karşı onay iste
+            DialogResult cevap = MessageBox.Show(
+                "\"" + seciliNot.Baslik + "\" notu silinsin mi?", "Silme Onayı",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            // Kullanıcı "Evet" dediyse sil
+            if (cevap == DialogResult.Yes)
+            {
+                notlar.Remove(seciliNot); // notu koleksiyondan çıkar
+                FormuTemizle();           // kutuları boşalt
+                ListeyiYenile();          // listeyi güncelle
+                lblDurum.Text = "Not silindi.";
+            }
+        }
     }
 }

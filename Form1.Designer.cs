@@ -131,6 +131,7 @@
             btnSil.TabIndex = 9;
             btnSil.Text = "Sil";
             btnSil.UseVisualStyleBackColor = true;
+            btnSil.Click += btnSil_Click;
             // 
             // btnDisaAktar
             // 
