@@ -47,13 +47,8 @@ Bu proje, **Nesne Tabanlı Programlama (YMH 219)** dersi ek uygulama ödevi kaps
 
 ## Ekran Görüntüleri
 
-**Ana ekran**
-
-![Ana ekran](screenshots/ana-ekran.png)
-
-**Silme onayı**
-
-![Silme onayı](screenshots/silme-onayi.png)
+![Ana ekran](Screenshots/ana-ekran.png)
+![Silme onayı](Screenshots/silme-onayı.png)
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
