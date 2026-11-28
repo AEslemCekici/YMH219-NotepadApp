@@ -175,5 +175,51 @@ namespace YMH219_NotepadApp
             TarihleriGoster();
             txtBaslik.Focus();
         }
+
+        private void btnDisaAktar_Click(object sender, EventArgs e)
+        {
+            // Seçili not yoksa uyar
+            if (seciliNot == null)
+            {
+                MessageBox.Show("Dışa aktarmak için listeden bir not seçin.", "Bilgi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Başlıkta dosya adında kullanılamayan karakterler varsa (/ \ : ? vb.) "_" ile değiştir
+            string dosyaAdi = seciliNot.Baslik;
+            foreach (char karakter in Path.GetInvalidFileNameChars())
+            {
+                dosyaAdi = dosyaAdi.Replace(karakter, '_');
+            }
+
+            // "Farklı Kaydet" penceresi
+            using SaveFileDialog kaydetPenceresi = new SaveFileDialog();
+            kaydetPenceresi.Title = "Notu .txt olarak dışa aktar";
+            kaydetPenceresi.Filter = "Metin Dosyası (*.txt)|*.txt";
+            kaydetPenceresi.FileName = dosyaAdi + ".txt";
+
+            // Kullanıcı "Kaydet"e bastıysa dosyayı yaz
+            if (kaydetPenceresi.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    using (StreamWriter yazici = new StreamWriter(kaydetPenceresi.FileName))
+                    {
+                        yazici.WriteLine("Başlık: " + seciliNot.Baslik);
+                        yazici.WriteLine("Oluşturma: " + seciliNot.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm"));
+                        yazici.WriteLine("Düzenleme: " + seciliNot.DuzenlemeTarihi.ToString("dd.MM.yyyy HH:mm"));
+                        yazici.WriteLine("----------------------------------------");
+                        yazici.WriteLine(seciliNot.Icerik);
+                    }
+                    lblDurum.Text = "Not dışa aktarıldı: " + Path.GetFileName(kaydetPenceresi.FileName);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Dosya yazılamadı:\n" + ex.Message, "Hata",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
     }
 }
